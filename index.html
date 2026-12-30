@@ -1,19 +1,620 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Portofolio Hafid Yunna Manan Baraka, mahasiswa Sistem Informasi UPN Veteran Yogyakarta dan content creator yang mengerjakan video pendek, TikTok, Reels, dan Shorts." />
-    <meta property="og:title" content="Hafid Yunna Manan Baraka — Video Editor & Content Creator" />
-    <meta property="og:description" content="Saya membuat video pendek untuk kebutuhan konten brand, dari ide sampai editing." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/assets/images/branding/social-preview.jpg" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>Hafid Yunna Manan Baraka — Video Editor & Content Creator</title>
-  </head>
-  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Portofolio Hafid Yunna Manan Baraka, mahasiswa Sistem Informasi UPN Veteran Yogyakarta dan content creator yang mengerjakan video pendek, TikTok, Reels, dan Shorts." />
+  <title>Hafid Yunna Manan Baraka — Video Editor &amp; Content Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #000;
+      --bg2: #121212;
+      --surface: #1c1c1c;
+      --border: #2a2a2a;
+      --white: #fff;
+      --muted: #bdbdbd;
+      --dim: #8a8a8a;
+      --cyan: #25f4ee;
+      --pink: #fe2c55;
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--black);
+      color: var(--white);
+      font-family: Inter, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+    a { text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--cyan); color: #000; }
+
+    /* Navbar */
+    .navbar {
+      height: 76px;
+      padding: 0 5.2vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1c1c1c;
+      position: sticky;
+      top: 0;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(16px);
+      z-index: 10;
+    }
+    .wordmark { font-size: 17px; font-weight: 800; letter-spacing: -0.8px; }
+    .wordmark-dot, .headline-mark { color: var(--pink); }
+    .nav-role {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .nav-role i { height: 3px; width: 3px; border-radius: 50%; background: var(--cyan); }
+    .nav-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      background: var(--pink);
+      color: #fff;
+      padding: 13px 17px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-contact:hover, .contact-cta:hover { background: #e91f48; transform: translateY(-2px); }
+
+    /* Hero */
+    .hero { padding: 72px 5.2vw 44px; max-width: 1600px; margin: auto; }
+    .eyebrow, .section-kicker {
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      font-weight: 800;
+      color: var(--dim);
+    }
+    .eyebrow { display: flex; align-items: center; gap: 9px; }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px #25f4ee16;
+    }
+    .eyebrow-year { color: #575757; }
+    .hero h1 {
+      font-size: clamp(43px, 7.4vw, 104px);
+      line-height: 0.97;
+      letter-spacing: -0.085em;
+      font-weight: 800;
+      margin: 27px 0 30px;
+      max-width: 1050px;
+    }
+    .amp { color: var(--cyan); }
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-bottom p {
+      font-size: clamp(13px, 1.25vw, 16px);
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 420px;
+      margin: 0;
+    }
+    .scroll-link {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      color: var(--dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .scroll-link span { color: var(--cyan); font-size: 13px; }
+
+    /* Sections */
+    .section-wrap { max-width: 1600px; margin: 0 auto; padding-left: 5.2vw; padding-right: 5.2vw; }
+    .work { padding-top: 22px; padding-bottom: 80px; }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 17px;
+      margin-bottom: 24px;
+    }
+    .section-heading h2, .intro h2 {
+      font-size: clamp(24px, 3vw, 40px);
+      line-height: 1.03;
+      letter-spacing: -0.07em;
+      margin: 9px 0 0;
+      font-weight: 800;
+    }
+    .section-heading h2 span { color: var(--cyan); }
+    .section-count {
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--dim);
+      font-weight: 700;
+      white-space: nowrap;
+      padding-bottom: 4px;
+    }
+
+    /* Video Grid (3 Kolom Desktop & Mobile) */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px 18px;
+    }
+    .video-item-card { display: flex; flex-direction: column; min-width: 0; cursor: pointer; }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      position: relative;
+      overflow: hidden;
+      background: #121212;
+      border: 1px solid #1f1f1f;
+    }
+    .video-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .video-item-card:hover .video-poster { transform: scale(1.03); }
+    .video-play-overlay {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #fff;
+      font-size: 16px;
+      padding-left: 3px;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .video-item-card:hover .video-play-overlay {
+      background: var(--pink);
+      border-color: var(--pink);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .video-index {
+      position: absolute;
+      bottom: 11px;
+      left: 12px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-shadow: 0 1px 8px #000;
+      color: #fff;
+    }
+    .video-meta {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+    }
+    .video-meta-text { min-width: 0; flex: 1; }
+    .video-meta h3 {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.25px;
+      line-height: 1.35;
+    }
+    .project-category {
+      font-size: 8px;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      border: 1px solid var(--border);
+      padding: 5px 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .video-feed-more-wrap { display: flex; justify-content: center; margin-top: 38px; }
+    .video-feed-more-wrap:empty { display: none; }
+    .video-feed-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 26px;
+      background: #121212;
+      border: 1px solid #333;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .video-feed-more-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    /* Tentang Saya */
+    .intro {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding-top: 80px;
+      padding-bottom: 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 50px;
+      align-items: start;
+    }
+    .intro .section-kicker { grid-column: 1 / -1; margin-bottom: 22px; }
+    .intro h2 { font-size: clamp(36px, 5.8vw, 72px); margin: 0; line-height: 0.98; }
+    .intro > p {
+      max-width: 470px;
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* Kontak */
+    .contact { padding-top: 75px; padding-bottom: 68px; background: var(--bg2); max-width: none; }
+    .contact > * { max-width: 1450px; margin-left: auto; margin-right: auto; }
+    .contact .section-kicker { display: block; }
+    .contact h2 {
+      font-size: clamp(42px, 8vw, 104px);
+      line-height: 0.93;
+      letter-spacing: -0.085em;
+      font-weight: 800;
+      margin: 25px 0 35px;
+    }
+    .contact h2 span { color: var(--cyan); }
+    .contact-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid #303030;
+      padding-top: 22px;
+    }
+    .contact-bottom p { font-size: 13px; color: var(--muted); margin: 0; }
+    .contact-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--pink);
+      padding: 16px 19px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .contact-note { color: var(--dim); font-size: 10px; margin-top: 15px !important; }
+    .contact-note a { color: var(--muted); }
+    .contact-note a:hover { color: var(--cyan); }
+
+    /* Footer */
+    .footer {
+      min-height: 75px;
+      padding: 20px 5.2vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #000;
+    }
+    .footer .wordmark { font-size: 14px; }
+    .footer > span { font-size: 10px; color: var(--dim); }
+
+    /* Modal Player */
+    dialog {
+      width: min(880px, 94vw);
+      max-height: 90dvh;
+      border: 1px solid #282828;
+      padding: 0;
+      background: #0e0e0e;
+      color: #fff;
+      overflow: hidden;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 380px) 1fr;
+      max-height: 90dvh;
+    }
+    .modal-video {
+      background: #000;
+      aspect-ratio: 9 / 16;
+      width: 100%;
+      max-height: 86dvh;
+    }
+    .modal-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .modal-info {
+      padding: 28px;
+      border-left: 1px solid #222;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      overflow-y: auto;
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .modal-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 1.4px; color: var(--cyan); text-transform: uppercase; }
+    .modal-close {
+      background: #171717;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 6px 12px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .modal-close:hover { border-color: var(--cyan); color: var(--cyan); }
+    .modal-title { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin: 14px 0 0; line-height: 1.2; }
+    .modal-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin: 16px 0 0; }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid #222; }
+    .modal-cta {
+      display: block;
+      text-align: center;
+      background: var(--pink);
+      padding: 13px 16px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .modal-yt-link { font-size: 10px; font-weight: 800; letter-spacing: 1px; color: var(--cyan); text-align: center; padding: 6px; }
+
+    /* Responsive Mobile */
+    @media (max-width: 768px) {
+      .modal-grid { grid-template-columns: 1fr; }
+      .modal-video { max-height: 55dvh; }
+      .modal-info { border-left: 0; border-top: 1px solid #222; padding: 18px; }
+      .modal-title { font-size: 18px; }
+    }
+    @media (max-width: 600px) {
+      .navbar { height: 64px; padding: 0 16px; }
+      .wordmark { font-size: 15px; }
+      .nav-role { display: none; }
+      .nav-contact { padding: 11px 12px; font-size: 9px; }
+      .hero { padding: 48px 16px 32px; }
+      .hero h1 { font-size: clamp(40px, 11vw, 60px); margin: 20px 0 22px; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .section-wrap { padding-left: 14px; padding-right: 14px; }
+      .video-grid { gap: 16px 8px; }
+      .video-play-overlay { width: 32px; height: 32px; font-size: 11px; }
+      .video-index { display: none; }
+      .video-meta { flex-direction: column; gap: 4px; padding-top: 7px; }
+      .video-meta h3 { font-size: 10.5px; }
+      .project-category { font-size: 6.5px; padding: 2px 4px; }
+      .intro { padding: 50px 14px; grid-template-columns: 1fr; gap: 18px; }
+      .intro h2 { font-size: 40px; }
+      .contact-bottom { flex-direction: column; align-items: flex-start; }
+      .footer { flex-wrap: wrap; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="wordmark" href="#top">HAFID PORTOFOLIO<span class="wordmark-dot">.</span></a>
+    <span class="nav-role">VIDEO EDITOR <i></i> CONTENT CREATOR</span>
+    <a class="nav-contact" href="#contact">KONTAK ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="eyebrow">
+        <span class="status-dot"></span> PORTOFOLIO HAFID <span class="eyebrow-year">— 2026</span>
+      </div>
+      <h1>VIDEO EDITOR <span class="amp">&amp;</span><br />CONTENT CREATOR<span class="headline-mark">.</span></h1>
+      <div class="hero-bottom">
+        <p>Saya membuat video pendek untuk kebutuhan konten brand, mulai dari mencari ide sampai proses editing.</p>
+        <a href="#work" class="scroll-link">LIHAT KARYA <span>↓</span></a>
+      </div>
+    </section>
+
+    <section class="work section-wrap" id="work">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">THE WORK</span>
+          <h2>MADE TO BE <span>WATCHED.</span></h2>
+        </div>
+        <span class="section-count" id="projectCount">06 / 06 PROJECTS</span>
+      </div>
+
+      <div class="video-grid" id="videoGrid"></div>
+      <div class="video-feed-more-wrap" id="moreWrap"></div>
+    </section>
+
+    <section class="intro section-wrap">
+      <span class="section-kicker">TENTANG SAYA</span>
+      <h2>IDE, PRODUKSI,<br />SAMPAI EDITING<span class="headline-mark">.</span></h2>
+      <p>
+        Saya mahasiswa Sistem Informasi semester 7 di UPN Veteran Yogyakarta sekaligus content creator. Saya terbiasa mengerjakan konten TikTok, Reels, dan Shorts untuk berbagai lini bisnis, baik secara mandiri maupun bersama tim. Saya suka menggabungkan cara berpikir analitis dengan kreativitas visual, lalu menyesuaikan eksekusi konten dengan kebutuhan tiap brand.
+        <br /><br />
+        <strong>Klaten, Jawa Tengah</strong> · Video Editor &amp; Content Creator
+      </p>
+    </section>
+
+    <section class="contact section-wrap" id="contact">
+      <span class="section-kicker">KONTAK</span>
+      <h2>PUNYA PROYEK<br />VIDEO? <span>NGOBROL, YUK.</span></h2>
+      <div class="contact-bottom">
+        <p>Kalau kamu butuh video editor atau bantuan membuat konten pendek untuk brand, hubungi saya.</p>
+        <a class="contact-cta" href="https://wa.me/6285111245550" target="_blank" rel="noopener">HUBUNGI HAFID ↗</a>
+      </div>
+      <p class="contact-note">
+        <a href="mailto:2semogaberkah2@gmail.com">2semogaberkah2@gmail.com</a> · +62 851 1124 5550 · Klaten, Jawa Tengah
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="wordmark" href="#top">Hafid Yunna Manan Baraka<span class="wordmark-dot">.</span></a>
+    <span>Video Editor &amp; Content Creator · Klaten, Jawa Tengah</span>
+    <span>© 2026 Hafid Yunna Manan Baraka</span>
+  </footer>
+
+  <dialog id="videoModal">
+    <div class="modal-grid">
+      <div class="modal-video" id="modalFrame"></div>
+      <div class="modal-info">
+        <div>
+          <div class="modal-top">
+            <span class="modal-kicker" id="modalCategory">VIDEO PROJECT</span>
+            <button class="modal-close" id="closeModal" type="button">TUTUP ✕</button>
+          </div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-desc" id="modalDesc"></p>
+        </div>
+        <div class="modal-actions">
+          <a class="modal-cta" href="https://wa.me/6285111245550" target="_blank" rel="noopener">TERTARIK? HUBUNGI HAFID ↗</a>
+          <a class="modal-yt-link" id="modalYtLink" href="#" target="_blank" rel="noopener">BUKA VIDEO DI YOUTUBE ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const INITIAL_COUNT = 9;
+    let showAll = false;
+
+    const PROJECTS = [
+      {
+        id: "KJfHO-KY2Lo",
+        title: "BAKMI JAWA PAK GIE",
+        category: "Food & Beverage",
+        desc: "Ingin visual menu kuliner brand kamu tampil lebih menggugah dan cepat dilirik di FYP? Yuk, diskusikan konsep video pendeknya bareng saya."
+      },
+      {
+        id: "eFPZF-amqXs",
+        title: "AWANG BONSAI",
+        category: "Brand Content",
+        desc: "Setiap produk punya karakter dan cerita unik—mari tampilkan sisi terbaik bisnismu lewat video pendek yang rapi dan terarah."
+      },
+      {
+        id: "bGe3XufeFtI",
+        title: "KEDAI KOPI NONIK",
+        category: "Food & Beverage",
+        desc: "Mau suasana kedai dan menu andalanmu terasa lebih hidup di Reels dan TikTok? Klik tombol di bawah untuk mulai ngobrolin kontennya."
+      },
+      {
+        id: "Qd8a3ZFLxvY",
+        title: "KARUMA SWALAYAN",
+        category: "Promotional Video",
+        desc: "Punya promo atau produk harian yang ingin cepat menjangkau calon pembeli? Mari kita kemas jadi video promosi yang ringkas dan jelas."
+      },
+      {
+        id: "SOzCh8KpGpY",
+        title: "AWANG REFLEXOLOGY",
+        category: "Lifestyle",
+        desc: "Ingin menampilkan kenyamanan layanan dan suasana tempat usahamu agar audiens makin yakin berkunjung? Hubungi saya via WhatsApp."
+      },
+      {
+        id: "KFcbapITn5U",
+        title: "PHOTO STUDIO",
+        category: "Creative",
+        desc: "Butuh partner editing untuk mengubah stok footage atau hasil sesi foto jadi konten vertikal siap tayang? Yuk, jadwalkan proyekmu sekarang."
+      }
+    ];
+
+    const gridEl = document.getElementById("videoGrid");
+    const moreWrap = document.getElementById("moreWrap");
+    const countEl = document.getElementById("projectCount");
+    const modal = document.getElementById("videoModal");
+    const modalFrame = document.getElementById("modalFrame");
+
+    function render() {
+      const visible = showAll ? PROJECTS : PROJECTS.slice(0, INITIAL_COUNT);
+      countEl.textContent = `${String(visible.length).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")} PROJECTS`;
+
+      gridEl.innerHTML = "";
+      visible.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "video-item-card";
+        card.innerHTML = `
+          <div class="video-frame">
+            <img class="video-poster"
+                 src="https://i.ytimg.com/vi/${p.id}/oar2.jpg"
+                 alt="${p.title}"
+                 loading="lazy"
+                 onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${p.id}/maxresdefault.jpg';}else{this.src='https://i.ytimg.com/vi/${p.id}/hqdefault.jpg';}" />
+            <span class="video-play-overlay" aria-hidden="true">▶</span>
+            <span class="video-index">OPEN VIDEO</span>
+          </div>
+          <div class="video-meta">
+            <div class="video-meta-text">
+              <h3>${p.title}</h3>
+            </div>
+            <span class="project-category">${p.category}</span>
+          </div>
+        `;
+        card.onclick = () => openModal(p);
+        gridEl.appendChild(card);
+      });
+
+      if (PROJECTS.length > INITIAL_COUNT) {
+        moreWrap.innerHTML = `<button type="button" class="video-feed-more-btn">${
+          showAll ? "TAMPILKAN 9 KARYA UTAMA ↑" : `LIHAT SEMUA KARYA (${PROJECTS.length} VIDEO) ↓`
+        }</button>`;
+        moreWrap.firstChild.onclick = () => { showAll = !showAll; render(); };
+      } else {
+        moreWrap.innerHTML = "";
+      }
+    }
+
+    function openModal(p) {
+      document.getElementById("modalCategory").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalDesc").textContent = p.desc;
+      document.getElementById("modalYtLink").href = `https://youtube.com/shorts/${p.id}`;
+
+      modalFrame.innerHTML = `
+        <iframe
+          src="https://www.youtube.com/embed/${p.id}?autoplay=1&rel=0"
+          title="${p.title}"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>`;
+      modal.showModal();
+    }
+
+    function closeModal() {
+      modalFrame.innerHTML = "";
+      modal.close();
+    }
+
+    document.getElementById("closeModal").onclick = closeModal;
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    modal.addEventListener("cancel", () => { modalFrame.innerHTML = ""; });
+
+    render();
+  </script>
+</body>
 </html>
